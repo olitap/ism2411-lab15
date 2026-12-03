@@ -88,21 +88,23 @@ print("Mean order size:", df["revenue"].mean())
 
 # -- exercise 4 --
 
-# Calculate total revenue by product category
-category_revenue = df.groupby("category")["revenue"].sum().reset_index()
+# Create day of the week column
+df["day_of_week"] = df["order_date"].dt.day_name()
 
-# Sort revenue from highest to lowest
-category_revenue = category_revenue.sort_values("revenue", ascending=False)
+# Calculate total revenue by day of the week
+weekday_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
-# A bar chart is appropriate because it makes comparing revenue across categories easy.
-plt.bar(category_revenue["category"], category_revenue["revenue"], color="lightgreen")
+weekday_revenue = df.groupby("day_of_week")["revenue"].sum().reindex(weekday_order).reset_index()
+
+# A bar chart makes it easy to compare revenue across the days of the week.
+plt.bar(weekday_revenue["day_of_week"], weekday_revenue["revenue"], color="lightgreen")
 
 # Add title and labels
-plt.title("Total Revenue by Product Category")
-plt.xlabel("Product Category")
+plt.title("Total Revenue by Day of the Week")
+plt.xlabel("Day of the Week")
 plt.ylabel("Total Revenue ($)")
 
-# Rotate category labels for readability
+# Rotate labels for readability
 plt.xticks(rotation=45)
 
 # Save chart
@@ -110,9 +112,9 @@ plt.savefig("charts/q4_custom.png", bbox_inches="tight")
 
 plt.show()
 
-# Print category with the highest revenue
-print("Top revenue category:")
-print(category_revenue.iloc[0])
+# Print the day with the highest revenue
+print("Highest revenue day:")
+print(weekday_revenue.loc[weekday_revenue["revenue"].idxmax()])
 
 
 # -- exercise 5 --
@@ -166,3 +168,6 @@ print("Region with the highest average order value:", highest_average["region"])
 # 1. The charts use appropriate chart types, titles, and labels to make the business findings easier to understand.
 # 2. The charts show revenue by region, monthly revenue trends, and order size distribution. Specific numbers and percentages are included in the findings.
 # 3. The most difficult part was understanding how to group and aggregate the data and create charts. I also needed to understand how to save the charts correctly.
+
+
+print(df.columns.tolist())
